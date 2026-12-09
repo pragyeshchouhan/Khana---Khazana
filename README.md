@@ -3,7 +3,6 @@
 
 A recipe app for your family's best dishes. Every recipe carries the name of the person who made it and the story behind it, so the food and the family stay together.
 
-Built for the **Embarko** hackathon.
 
 **Live demo:** [ADD YOUR VERCEL / NETLIFY LINK]
 
