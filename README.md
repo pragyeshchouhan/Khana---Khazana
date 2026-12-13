@@ -4,7 +4,7 @@
 A recipe app for your family's best dishes. Every recipe carries the name of the person who made it and the story behind it, so the food and the family stay together.
 
 
-**Live demo:** [ADD YOUR VERCEL / NETLIFY LINK]
+**Live demo:** [https://khana-khazana.embarko.app]
 
 ![Home page](screenshots/home.png)
 
@@ -84,4 +84,4 @@ Designed and directed by me. Code was generated with AI assistance (Antigravity)
 ## Author
 
 **Pragyesh Chouhan**
-[GitHub](https://github.com/Pragyesh-Chouhan) · [LinkedIn](https://linkedin.com/in/pragyesh-chouhan)
+[GitHub](https://github.com/pragyeshchouhan) · [LinkedIn](https://linkedin.com/in/pragyesh-chouhan)
