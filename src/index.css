@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --accent: #ffc107;
+  --gut: clamp(16px, 4vw, 40px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.dark body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.font-brand {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+}
+
+/* MotionSites-inspired pill button with hard offset shadow */
+.btn-pill-shadow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4em;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: 0 5px 0 #000000;
+  font-weight: 600;
+  transition: transform 0.12s cubic-bezier(0.65, 0, 0.09, 1.38),
+    box-shadow 0.12s cubic-bezier(0.65, 0, 0.09, 1.38);
+}
+
+.dark .btn-pill-shadow {
+  border-color: #ffffff;
+  box-shadow: 0 5px 0 #ffffff;
+}
+
+.btn-pill-shadow:hover,
+.btn-pill-shadow:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 #000000;
+}
+
+.dark .btn-pill-shadow:hover,
+.dark .btn-pill-shadow:active {
+  box-shadow: 0 0 0 #ffffff;
+}
+
+/* MotionSites-inspired circular nav button */
+.btn-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  transition: transform 0.3s cubic-bezier(0.65, 0, 0.09, 1.38), background-color 0.2s ease;
+}
+
+.dark .btn-circle {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.btn-circle:hover,
+.dark .btn-circle:hover {
+  transform: scale(1.08);
+  background-color: var(--accent);
+  color: #000000;
+}
+
+.btn-circle:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-pill-shadow,
+  .btn-circle,
+  .theme-icon-animate,
+  .nav-item-3d {
+    transition: none;
+    animation: none;
+  }
+}
+
+@keyframes navItem3DIn {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-58deg) rotateX(14deg) translate3d(32px, 10px, -60px) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(5deg) rotateX(-2deg) translate3d(-2px, 0, 8px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.nav-item-3d {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  animation: navItem3DIn 0.52s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+@keyframes themeIconPop {
+  0% {
+    transform: scale(0.65) rotate(-45deg);
+    opacity: 0.4;
+  }
+  65% {
+    transform: scale(1.14) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.theme-icon-animate {
+  animation: themeIconPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
